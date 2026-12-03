@@ -3,93 +3,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TPVC Friends ❤️</title>
+<title>THE CODERS QUIZ CHALLENGE</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#10152d,#293c63);
+ color:white;text-align:center;
 }
-
-body {
-    margin: 0;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, #141e30, #243b55);
-    font-family: Arial, sans-serif;
-    color: white;
-    text-align: center;
+.container{
+ max-width:700px;margin:auto;background:white;color:#222;
+ padding:22px;border-radius:18px;
+ box-shadow:0 5px 25px #0006;
 }
-
-.box {
-    background: rgba(255,255,255,0.12);
-    padding: 35px 20px;
-    border-radius: 22px;
-    width: 88%;
-    max-width: 380px;
-    box-shadow: 0 0 25px #0005;
+h1{color:#c58a00;font-size:27px}
+input[type="text"]{
+ width:100%;padding:13px;border:2px solid #d6a000;
+ border-radius:8px;font-size:16px;margin:12px 0;
 }
-
-h1 {
-    font-size: 27px;
+button{
+ background:#c58a00;color:white;border:0;
+ padding:12px 22px;border-radius:8px;
+ font-size:16px;cursor:pointer;margin:8px;
 }
-
-button {
-    padding: 13px 30px;
-    margin: 12px 5px;
-    border: none;
-    border-radius: 30px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
+button:hover{background:#946500}
+.question{
+ text-align:left;margin:18px 0;padding:15px;
+ background:#f3f3f3;border-radius:10px;
 }
-
-.yes {
-    background: #00e676;
-    color: black;
+.question p{font-weight:bold}
+label{display:block;padding:7px;cursor:pointer}
+#quiz,#result,#certificate{display:none}
+#certificate{
+ margin:25px auto;padding:12px;
+ background:linear-gradient(135deg,#fff9df,#f4d77b);
+ color:#573900;border:8px double #b8860b;
 }
-
-.no {
-    background: #ff5252;
-    color: white;
+.certificate-inner{
+ border:2px solid #b8860b;padding:25px 12px;
 }
-
-#message {
-    font-size: 25px;
-    font-weight: bold;
-    margin-top: 25px;
-    line-height: 1.6;
+#certificate h2{font-size:30px;color:#8b5c00}
+#certificate h3{font-size:24px;margin:12px}
+.signature{margin-top:35px;text-align:right;padding-right:15px}
+.signature strong{font-family:cursive;font-size:21px}
+.footer{font-size:12px;color:#777;margin-top:20px}
+@media print{
+ body{background:white;padding:0}
+ .container{box-shadow:none;max-width:100%}
+ .no-print,.container>h1,.container>p{display:none!important}
+ #start,#quiz,#result{display:none!important}
+ #certificate{display:block!important;width:100%;max-width:750px;margin:20px auto}
+ #certificate *{
+  print-color-adjust:exact;
+  -webkit-print-color-adjust:exact;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<div class="box">
+<div class="container">
 
-    <h1>🎓 Are you a TPVC Student?</h1>
+<h1>🏆 THE CODERS QUIZ CHALLENGE</h1>
+<p>Test Your Knowledge | Learn Something New</p>
 
-    <button class="yes" onclick="yesClick()">YES 😎</button>
+<div id="start" class="no-print">
+ <h2>Welcome to Quiz Challenge!</h2>
+ <p>Enter your name to start the quiz.</p>
+ <input type="text" id="playerName" placeholder="Enter Your Name">
+ <button onclick="startQuiz()">Start Quiz 🚀</button>
+</div>
 
-    <button class="no" onclick="noClick()">NO 😂</button>
+<div id="quiz" class="no-print">
+ <h2>📝 Quiz Questions</h2>
+ <p>Total Questions: 10 | Each Question: 1 Mark</p>
 
-    <div id="message"></div>
+ <form id="quizForm">
+
+ <div class="question">
+ <p>1. What does HTML stand for?</p>
+ <label><input type="radio" name="q1" value="a"> Hyper Text Markup Language</label>
+ <label><input type="radio" name="q1" value="b"> High Text Machine Language</label>
+ <label><input type="radio" name="q1" value="c"> Hyper Tool Multi Language</label>
+ </div>
+
+ <div class="question">
+ <p>2. Which language is used for styling web pages?</p>
+ <label><input type="radio" name="q2" value="a"> Python</label>
+ <label><input type="radio" name="q2" value="b"> CSS</label>
+ <label><input type="radio" name="q2" value="c"> C++</label>
+ </div>
+
+ <div class="question">
+ <p>3. What does CPU stand for?</p>
+ <label><input type="radio" name="q3" value="a"> Central Processing Unit</label>
+ <label><input type="radio" name="q3" value="b"> Computer Personal Unit</label>
+ <label><input type="radio" name="q3" value="c"> Central Program Utility</label>
+ </div>
+
+ <div class="question">
+ <p>4. Which company developed Windows?</p>
+ <label><input type="radio" name="q4" value="a"> Google</label>
+ <label><input type="radio" name="q4" value="b"> Apple</label>
+ <label><input type="radio" name="q4" value="c"> Microsoft</label>
+ </div>
+
+ <div class="question">
+ <p>5. Which symbol is used for comments in HTML?</p>
+ <label><input type="radio" name="q5" value="a"> &lt;!-- --&gt;</label>
+ <label><input type="radio" name="q5" value="b"> // //</label>
+ <label><input type="radio" name="q5" value="c"> ** **</label>
+ </div>
+
+ <div class="question">
+ <p>6. Which one is a programming language?</p>
+ <label><input type="radio" name="q6" value="a"> MS Word</label>
+ <label><input type="radio" name="q6" value="b"> Python</label>
+ <label><input type="radio" name="q6" value="c"> Windows</label>
+ </div>
+
+ <div class="question">
+ <p>7. What does RAM stand for?</p>
+ <label><input type="radio" name="q7" value="a"> Random Access Memory</label>
+ <label><input type="radio" name="q7" value="b"> Read Access Machine</label>
+ <label><input type="radio" name="q7" value="c"> Run All Memory</label>
+ </div>
+
+ <div class="question">
+ <p>8. Which tag is used to create a hyperlink in HTML?</p>
+ <label><input type="radio" name="q8" value="a"> &lt;p&gt;</label>
+ <label><input type="radio" name="q8" value="b"> &lt;h1&gt;</label>
+ <label><input type="radio" name="q8" value="c"> &lt;a&gt;</label>
+ </div>
+
+ <div class="question">
+ <p>9. Which device is used to type text?</p>
+ <label><input type="radio" name="q9" value="a"> Monitor</label>
+ <label><input type="radio" name="q9" value="b"> Keyboard</label>
+ <label><input type="radio" name="q9" value="c"> Speaker</label>
+ </div>
+
+ <div class="question">
+ <p>10. What is the brain of a computer?</p>
+ <label><input type="radio" name="q10" value="a"> CPU</label>
+ <label><input type="radio" name="q10" value="b"> Mouse</label>
+ <label><input type="radio" name="q10" value="c"> Printer</label>
+ </div>
+
+ <button type="button" onclick="submitQuiz()">Submit Quiz ✅</button>
+ </form>
+</div>
+
+<div id="result" class="no-print">
+ <h2>🎉 Quiz Result</h2>
+ <h3 id="scoreText"></h3>
+ <p id="message"></p>
+ <button id="certificateButton" onclick="showCertificate()" style="display:none">
+ Get Your Certificate 🏆
+ </button>
+ <button onclick="location.reload()">Play Again 🔄</button>
+</div>
+
+<div id="certificate">
+ <div class="certificate-inner">
+  <h2>🏆 CERTIFICATE OF ACHIEVEMENT</h2>
+  <h3>THE CODERS QUIZ CHALLENGE</h3>
+  <p>This certificate is proudly presented to</p>
+  <h2 id="certName">Student Name</h2>
+  <p>For successfully participating in the Quiz Challenge</p>
+  <h3 id="certScore">Score: 0/10</h3>
+  <p id="certMessage">Congratulations on your achievement!</p>
+  <p>Date: <span id="certDate"></span></p>
+
+  <div class="signature">
+   <p>Authorized Signature</p>
+   <strong>Dhananjay Kumar Pandey</strong>
+   <p>Founder – THE CODERS QUIZ CHALLENGE</p>
+  </div>
+
+  <p class="footer">
+   This is an informal achievement certificate issued by THE CODERS QUIZ CHALLENGE.
+  </p>
+ </div>
+</div>
+
+<div class="no-print">
+ <button id="printButton" onclick="printCertificate()" style="display:none">
+ Download / Print Certificate 🖨️
+ </button>
+</div>
+
+<div class="footer no-print">
+ © 2026 THE CODERS QUIZ CHALLENGE
+</div>
 
 </div>
 
 <script>
+let studentName = "";
+let finalScore = 0;
 
-function yesClick() {
-    document.getElementById("message").innerHTML =
-    "❤️ Hello Friend!<br>का हाल बा 😊🥀<br>TPVC FAMILY 💖";
+function startQuiz(){
+ studentName = document.getElementById("playerName").value.trim();
+
+ if(studentName === ""){
+  alert("Please enter your name first!");
+  return;
+ }
+
+ document.getElementById("start").style.display="none";
+ document.getElementById("quiz").style.display="block";
 }
 
-function noClick() {
-    document.getElementById("message").innerHTML =
-    "जियान है आप! 😆😄";
+function submitQuiz(){
+ const answers = {
+  q1:"a",
+  q2:"b",
+  q3:"a",
+  q4:"c",
+  q5:"a",
+  q6:"b",
+  q7:"a",
+  q8:"c",
+  q9:"b",
+  q10:"a"
+ };
+
+ let score = 0;
+
+ for(let q in answers){
+  const selected = document.querySelector(
+   'input[name="'+q+'"]:checked'
+  );
+
+  if(selected && selected.value === answers[q]){
+   score++;
+  }
+ }
+
+ finalScore = score;
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("scoreText").innerText =
+  "Your Score: " + score + " / 10";
+
+ const percentage = score * 10;
+ const message = document.getElementById("message");
+
+ if(percentage >= 90){
+  message.innerText = "Excellent! You are a Quiz Champion! 🏆";
+ }else if(percentage >= 60){
+  message.innerText = "Congratulations! You did a great job! 🎉";
+ }else{
+  message.innerText = "Good try! Keep learning and try again. 💪";
+ }
+
+ if(percentage >= 60){
+  document.getElementById("certificateButton").style.display="inline-block";
+ }
 }
 
+function showCertificate(){
+ document.getElementById("result").style.display="none";
+ document.getElementById("certificate").style.display="block";
+ document.getElementById("printButton").style.display="inline-block";
+
+ document.getElementById("certName").innerText=studentName;
+ document.getElementById("certScore").innerText=
+  "Score: " + finalScore + " / 10 (" + (finalScore*10) + "%)";
+
+ document.getElementById("certDate").innerText=
+  new Date().toLocaleDateString("en-IN");
+
+ document.getElementById("certMessage").innerText=
+  "Congratulations! Keep learning and achieving new goals.";
+}
+
+function printCertificate(){
+ window.print();
+}
 </script>
 
 </body>
