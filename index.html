@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TPVC Friends ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+}
+
+.box {
+    background: rgba(255,255,255,0.12);
+    padding: 35px 20px;
+    border-radius: 22px;
+    width: 88%;
+    max-width: 380px;
+    box-shadow: 0 0 25px #0005;
+}
+
+h1 {
+    font-size: 27px;
+}
+
+button {
+    padding: 13px 30px;
+    margin: 12px 5px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.yes {
+    background: #00e676;
+    color: black;
+}
+
+.no {
+    background: #ff5252;
+    color: white;
+}
+
+#message {
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 25px;
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>🎓 Are you a TPVC Student?</h1>
+
+    <button class="yes" onclick="yesClick()">YES 😎</button>
+
+    <button class="no" onclick="noClick()">NO 😂</button>
+
+    <div id="message"></div>
+
+</div>
+
+<script>
+
+function yesClick() {
+    document.getElementById("message").innerHTML =
+    "❤️ Hello Friend!<br>का हाल बा 😊🥀<br>TPVC FAMILY 💖";
+}
+
+function noClick() {
+    document.getElementById("message").innerHTML =
+    "जियान है आप! 😆😄";
+}
+
+</script>
+
+</body>
+</html>
